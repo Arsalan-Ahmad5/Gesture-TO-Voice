@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Gesture Speak - Hand Gesture Recognition & Speech</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #eee;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+            width: 95%;
+            max-width: 1100px;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, #a0e9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            text-align: center;
+            color: #a0aec0;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .camera-panel {
+            flex: 2;
+            min-width: 280px;
+            background: #0f172a;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border: 1px solid #334155;
+        }
+
+        .video-wrapper {
+            position: relative;
+            background: #000;
+            aspect-ratio: 4 / 3;
+        }
+
+        #webcam {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            display: block;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #bbf0ff;
+            z-index: 10;
+            border-left: 3px solid #38bdf8;
+            font-family: monospace;
+        }
+
+        .recognition-panel {
+            flex: 1.2;
+            background: #0f172a;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .gesture-card {
+            background: #1e293b;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            text-align: center;
+        }
+
+        .gesture-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+        }
+
+        .gesture-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #facc15;
+            word-break: break-word;
+        }
+
+        .assigned-phrase {
+            font-size: 1rem;
+            background: #0f172a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 8px;
+            color: #b9e6ff;
+        }
+
+        .confidence {
+            font-size: 0.7rem;
+            color: #7e8ba3;
+            margin-top: 8px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        button {
+            background: #2d3a5e;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        button.primary {
+            background: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+        }
+
+        button.danger {
+            background: #dc2626;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .voice-settings {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        select, input {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 40px;
+            padding: 5px 12px;
+            color: white;
+            margin-left: 8px;
+        }
+
+        .gesture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.7rem;
+        }
+
+        .gesture-item {
+            background: #0f172a;
+            padding: 5px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 1.2rem;
+            color: #5b6e8c;
+        }
+
+        .error-message {
+            background: #7f1a1a;
+            color: #fecaca;
+            padding: 10px;
+            border-radius: 12px;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 700px) {
+            .gesture-name { font-size: 1.8rem; }
+        }
+    </style>
+    
+    <!-- Load MediaPipe Hands directly (more reliable) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <!-- Load Canvas drawing utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>✋ GESTURE · SPEAK</h1>
+    <div class="sub">Show a gesture — the web speaks your assigned phrase</div>
+
+    <div class="dashboard">
+        <div class="camera-panel">
+            <div class="video-wrapper">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="overlayCanvas"></canvas>
+                <div class="status-badge" id="statusText">⚡ Initializing...</div>
+            </div>
+        </div>
+
+        <div class="recognition-panel">
+            <div class="gesture-card">
+                <div class="gesture-label">🔍 DETECTED GESTURE</div>
+                <div class="gesture-name" id="detectedGestureName">—</div>
+                <div class="assigned-phrase" id="assignedPhraseDisplay">🫸  🫷  🫸</div>
+                <div class="confidence" id="confidenceValue">confidence: --</div>
+            </div>
+            
+            <div class="voice-settings">
+                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                    <label>🗣️ Voice: 
+                        <select id="voiceSelect"></select>
+                    </label>
+                    <label>⚡ Rate: 
+                        <input type="range" id="rateSlider" min="0.5" max="1.8" step="0.05" value="1.0">
+                        <span id="rateVal">1.0</span>
+                    </label>
+                </div>
+                <div style="margin-top: 8px; font-size: 0.7rem; color: #b9c7db;">⏱️ Cooldown 0.8s between repeats</div>
+            </div>
+            
+            <div class="controls">
+                <button id="speakLastBtn" class="primary">🔊 Repeat Last Phrase</button>
+                <button id="restartBtn">🔄 Restart Camera</button>
+            </div>
+            
+            <div class="gesture-grid">
+                <div class="gesture-item">✌️ Victory → "Hello friend!"</div>
+                <div class="gesture-item">👍 Thumbs Up → "Excellent!"</div>
+                <div class="gesture-item">✋ Open Palm → "Stop please"</div>
+                <div class="gesture-item">✊ Fist → "Power!"</div>
+                <div class="gesture-item">☝️ Point Up → "Look here"</div>
+                <div class="gesture-item">🤟 Love Sign → "Rock on!"</div>
+            </div>
+        </div>
+    </div>
+    <footer>🔒 All processing runs locally. Uses MediaPipe Hands. Camera required.</footer>
+</div>
+
+<script>
+    // ---------- GESTURE MAPPING ----------
+    const GESTURE_STATEMENTS = {
+        "victory": "Hello friend!",
+        "thumbs_up": "Excellent!",
+        "open_palm": "Stop please",
+        "fist": "Power!",
+        "pointing_up": "Look here",
+        "iloveyou": "Rock on!"
+    };
+    
+    // DOM Elements
+    const video = document.getElementById('webcam');
+    const canvas = document.getElementById('overlayCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusDiv = document.getElementById('statusText');
+    const detectedGestureSpan = document.getElementById('detectedGestureName');
+    const assignedPhraseSpan = document.getElementById('assignedPhraseDisplay');
+    const confidenceSpan = document.getElementById('confidenceValue');
+    const speakLastBtn = document.getElementById('speakLastBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const rateSlider = document.getElementById('rateSlider');
+    const rateVal = document.getElementById('rateVal');
+    
+    // State
+    let hands = null;
+    let camera = null;
+    let lastGesture = null;
+    let lastSpokenGesture = null;
+    let lastSpokenTime = 0;
+    const COOLDOWN_MS = 800;
+    let currentStream = null;
+    
+    // Speech setup
+    let availableVoices = [];
+    
+    // ---------- Gesture Classification Logic (based on finger angles) ----------
+    function getFingerStates(landmarks) {
+        // landmarks: array of 21 points with x,y (normalized 0-1)
+        // Returns object with booleans for each finger (thumb, index, middle, ring, pinky)
+        // Using y-position comparison (since MediaPipe origin is top-left, lower y = higher)
+        const fingers = {
+            thumb: false,
+            index: false,
+            middle: false,
+            ring: false,
+            pinky: false
+        };
+        
+        if (!landmarks || landmarks.length < 21) return fingers;
+        
+        // For fingers (index to pinky): compare tip y with pip y (tip higher = extended)
+        // Index: tip 8, pip 6
+        fingers.index = landmarks[8].y < landmarks[6].y;
+        // Middle: tip 12, pip 10
+        fingers.middle = landmarks[12].y < landmarks[10].y;
+        // Ring: tip 16, pip 14
+        fingers.ring = landmarks[16].y < landmarks[14].y;
+        // Pinky: tip 20, pip 18
+        fingers.pinky = landmarks[20].y < landmarks[18].y;
+        
+        // Thumb: compare x position (for right hand, but works for both with mirrored)
+        // Thumb tip 4, IP joint 3
+        fingers.thumb = landmarks[4].x < landmarks[3].x;
+        
+        return fingers;
+    }
+    
+    function classifyGestureFromFingers(fingers) {
+        const { thumb, index, middle, ring, pinky } = fingers;
+        const extendedCount = [index, middle, ring, pinky].filter(Boolean).length;
+        
+        // Fist: no fingers extended
+        if (extendedCount === 0 && !thumb) return "fist";
+        
+        // Open Palm: all 4 fingers extended
+        if (extendedCount === 4 && index && middle && ring && pinky) return "open_palm";
+        
+        // Victory: index + middle extended, ring+pinky folded
+        if (index && middle && !ring && !pinky) return "victory";
+        
+        // Thumbs Up: thumb extended, others folded
+        if (thumb && extendedCount === 0) return "thumbs_up";
+        
+        // Pointing Up: only index extended
+        if (index && !middle && !ring && !pinky) return "pointing_up";
+        
+        // Love/ILY: index + pinky extended, thumb optional, middle+ring folded
+        if (index && pinky && !middle && !ring) return "iloveyou";
+        
+        return "unknown";
+    }
+    
+    function getStatementForGesture(gestureKey) {
+        return GESTURE_STATEMENTS[gestureKey] || `Gesture: ${gestureKey}`;
+    }
+    
+    // Speak function
+    function speakPhrase(phrase) {
+        if (!phrase || phrase.length === 0) return;
+        
+        // Cancel any ongoing speech
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(phrase);
+        const selectedVoiceName = voiceSelect.value;
+        if (selectedVoiceName && availableVoices.length) {
+            const voice = availableVoices.find(v => v.name === selectedVoiceName);
+            if (voice) utterance.voice = voice;
+        }
+        utterance.rate = parseFloat(rateSlider.value);
+        utterance.pitch = 1.0;
+        utterance.volume = 1;
+        
+        window.speechSynthesis.speak(utterance);
+    }
+    
+    // Update UI and trigger speech
+    function onGestureDetected(gestureKey, confidence) {
+        if (!gestureKey || gestureKey === "unknown") {
+            detectedGestureSpan.innerText = "❓ No gesture";
+            assignedPhraseSpan.innerText = "——";
+            confidenceSpan.innerText = `confidence: --`;
+            return;
+        }
+        
+        const phrase = getStatementForGesture(gestureKey);
+        const displayName = gestureKey.replace(/_/g, ' ').toUpperCase();
+        detectedGestureSpan.innerText = displayName;
+        assignedPhraseSpan.innerText = `🗣️ "${phrase}"`;
+        confidenceSpan.innerText = `confidence: ${Math.floor(confidence * 100)}%`;
+        
+        const now = Date.now();
+        if (gestureKey !== lastSpokenGesture || (now - lastSpokenTime) > COOLDOWN_MS) {
+            if (GESTURE_STATEMENTS[gestureKey]) {
+                speakPhrase(GESTURE_STATEMENTS[gestureKey]);
+                lastSpokenGesture = gestureKey;
+                lastSpokenTime = now;
+            }
+        }
+        lastGesture = gestureKey;
+    }
+    
+    // Load voices for TTS
+    function loadVoices() {
+        availableVoices = window.speechSynthesis.getVoices();
+        if (availableVoices.length === 0) {
+            setTimeout(loadVoices, 100);
+            return;
+        }
+        
+        voiceSelect.innerHTML = '';
+        availableVoices.forEach(voice => {
+            const option = document.createElement('option');
+            option.value = voice.name;
+            option.textContent = `${voice.name} (${voice.lang})`;
+            voiceSelect.appendChild(option);
+        });
+        
+        const englishVoice = availableVoices.find(v => v.lang.startsWith('en'));
+        if (englishVoice) voiceSelect.value = englishVoice.name;
+    }
+    
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    } else {
+        loadVoices();
+    }
+    
+    rateSlider.addEventListener('input', (e) => {
+        rateVal.innerText = e.target.value;
+    });
+    
+    speakLastBtn.addEventListener('click', () => {
+        if (lastGesture && lastGesture !== "unknown" && GESTURE_STATEMENTS[lastGesture]) {
+            speakPhrase(GESTURE_STATEMENTS[lastGesture]);
+        } else if (detectedGestureSpan.innerText !== "—" && detectedGestureSpan.innerText !== "❓ No gesture") {
+            const currentRaw = detectedGestureSpan.innerText.toLowerCase().replace(/\s/g, '_');
+            if (GESTURE_STATEMENTS[currentRaw]) {
+                speakPhrase(GESTURE_STATEMENTS[currentRaw]);
+            }
+        }
+    });
+    
+    // ---------- MediaPipe Hands Setup ----------
+    function onHandResults(results) {
+        // Clear canvas
+        ctx.save();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+            const landmarks = results.multiHandLandmarks[0];
+            const handedness = results.multiHandedness?.[0]?.label || "Right";
+            
+            // Draw landmarks and connections
+            const connections = [
+                [0,1], [1,2], [2,3], [3,4],
+                [0,5], [5,6], [6,7], [7,8],
+                [0,9], [9,10], [10,11], [11,12],
+                [0,13], [13,14], [14,15], [15,16],
+                [0,17], [17,18], [18,19], [19,20],
+                [5,9], [9,13], [13,17]
+            ];
+            
+            // Draw lines
+            ctx.beginPath();
+            ctx.strokeStyle = '#4affb5';
+            ctx.lineWidth = 2;
+            for (let conn of connections) {
+                const p1 = landmarks[conn[0]];
+                const p2 = landmarks[conn[1]];
+                if (p1 && p2) {
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x * canvas.width, p1.y * canvas.height);
+                    ctx.lineTo(p2.x * canvas.width, p2.y * canvas.height);
+                    ctx.stroke();
+                }
+            }
+            
+            // Draw keypoints
+            for (let i = 0; i < landmarks.length; i++) {
+                const x = landmarks[i].x * canvas.width;
+                const y = landmarks[i].y * canvas.height;
+                ctx.beginPath();
+                ctx.fillStyle = '#ffd966';
+                ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.fillStyle = '#000';
+                ctx.arc(x, y, 1.5, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+            
+            // Convert landmarks to simple array for classification
+            const lmArray = landmarks.map(lm => ({ x: lm.x, y: lm.y, z: lm.z || 0 }));
+            const fingerStates = getFingerStates(lmArray);
+            const gesture = classifyGestureFromFingers(fingerStates);
+            const confidence = results.multiHandLandmarks.length > 0 ? 0.9 : 0.5;
+            onGestureDetected(gesture, confidence);
+        } else {
+            onGestureDetected("unknown", 0);
+        }
+        ctx.restore();
+    }
+    
+    async function initMediaPipe() {
+        statusDiv.innerText = "📷 Loading MediaPipe Hands...";
+        
+        hands = new Hands({
+            locateFile: (file) => {
+                return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+            }
+        });
+        
+        hands.setOptions({
+            maxNumHands: 1,
+            modelComplexity: 1,
+            minDetectionConfidence: 0.5,
+            minTrackingConfidence: 0.5
+        });
+        
+        hands.onResults(onHandResults);
+        
+        statusDiv.innerText = "✅ Model loaded! Starting camera...";
+        
+        // Setup camera
+        if (currentStream) {
+            currentStream.getTracks().forEach(track => track.stop());
+        }
+        
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ 
+                video: { width: 640, height: 480, facingMode: "user" } 
+            });
+            currentStream = stream;
+            video.srcObject = stream;
+            
+            await new Promise((resolve) => {
+                video.onloadedmetadata = () => {
+                    resolve();
+                };
+            });
+            
+            video.play();
+            
+            // Set canvas dimensions
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            // Send frames to MediaPipe
+            const sendFrame = async () => {
+                if (video.readyState === 4 && hands) {
+                    await hands.send({ image: video });
+                }
+                requestAnimationFrame(sendFrame);
+            };
+            
+            sendFrame();
+            statusDiv.innerText = "🎥 Ready! Show a gesture";
+            
+        } catch (err) {
+            console.error("Camera error:", err);
+            statusDiv.innerText = "❌ Camera access failed!";
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.innerText = 'Camera permission denied or not available. Please allow camera access and refresh.';
+            document.querySelector('.container').appendChild(errorDiv);
+            setTimeout(() => errorDiv.remove(), 5000);
+        }
+    }
+    
+    // Restart function
+    function restartApp() {
+        if (hands) {
+            hands.close();
+        }
+        if (currentStream) {
+            currentStream.getTracks().forEach(track => track.stop());
+        }
+        lastGesture = null;
+        lastSpokenGesture = null;
+        detectedGestureSpan.innerText = "—";
+        assignedPhraseSpan.innerText = "——";
+        confidenceSpan.innerText = "confidence: --";
+        statusDiv.innerText = "🔄 Restarting...";
+        setTimeout(() => {
+            initMediaPipe();
+        }, 500);
+    }
+    
+    restartBtn.addEventListener('click', restartApp);
+    
+    // Start everything
+    initMediaPipe();
+</script>
+</body>
+</html>
