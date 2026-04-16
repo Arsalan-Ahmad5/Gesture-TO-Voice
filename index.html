@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>GestureSpeak Pro - 20 Gesture Recognition System</title>
+    <title>GestureSpeak - 20 Distinct Gestures | Working Call Gesture</title>
     <style>
         * {
             margin: 0;
@@ -12,95 +12,93 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3e 50%, #0d0d2b 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a2e3a 0%, #0d3d4d 50%, #0a2a3a 100%);
             min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Premium Glassmorphism Container */
-        .app {
-            max-width: 1400px;
-            margin: 0 auto;
             padding: 20px;
         }
 
-        /* Header Section */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
         .header {
             text-align: center;
-            padding: 30px 20px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 60px;
             margin-bottom: 30px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 10px;
-        }
-
-        .logo-icon {
-            font-size: 48px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
         }
 
         h1 {
             font-size: 2.5rem;
-            background: linear-gradient(135deg, #fff, #a855f7, #3b82f6);
+            background: linear-gradient(135deg, #60efff, #00b4d8);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            font-weight: 800;
         }
 
         .subtitle {
-            color: #94a3b8;
-            font-size: 0.9rem;
+            color: #90e0ef;
+            margin-top: 8px;
         }
 
-        /* Main Grid Layout - Desktop First */
-        .main-grid {
+        .priority-badge {
+            background: rgba(255, 209, 102, 0.2);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            color: #ffd166;
+        }
+
+        .main-layout {
             display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 24px;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
         }
 
-        /* Camera Section */
-        .camera-section {
-            background: rgba(15, 25, 45, 0.7);
-            backdrop-filter: blur(20px);
-            border-radius: 32px;
-            padding: 20px;
-            border: 1px solid rgba(255,255,255,0.15);
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-        }
-
-        .video-container {
-            position: relative;
+        .camera-card {
+            background: rgba(0, 60, 80, 0.6);
+            backdrop-filter: blur(10px);
             border-radius: 24px;
-            overflow: hidden;
-            background: #000;
-            aspect-ratio: 4 / 3;
+            padding: 20px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
         }
 
-        #webcam {
+        .camera-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 180, 216, 0.2);
+        }
+
+        .camera-title span {
+            font-size: 28px;
+        }
+
+        .camera-title h3 {
+            color: #60efff;
+        }
+
+        .video-wrapper {
+            position: relative;
+            background: #001a2a;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        #video {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transform: scaleX(-1);
         }
 
-        canvas {
+        #canvas {
             position: absolute;
             top: 0;
             left: 0;
@@ -109,624 +107,696 @@
             pointer-events: none;
         }
 
-        .camera-status {
-            position: absolute;
-            bottom: 15px;
-            left: 15px;
-            right: 15px;
-            display: flex;
-            justify-content: space-between;
-            z-index: 10;
-        }
-
-        .status-badge {
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(8px);
-            padding: 8px 16px;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            border-left: 3px solid #a855f7;
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 8px;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        /* Result Section */
-        .result-section {
-            background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(59,130,246,0.1));
-            backdrop-filter: blur(20px);
-            border-radius: 32px;
-            padding: 30px;
-            border: 1px solid rgba(255,255,255,0.15);
+        .hand-status {
+            margin-top: 12px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
             text-align: center;
+            font-size: 0.8rem;
+            color: #90e0ef;
         }
 
-        .gesture-display {
-            margin-bottom: 25px;
+        .result-card {
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.15), rgba(0, 119, 182, 0.1));
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(0, 180, 216, 0.3);
         }
 
         .gesture-icon {
             font-size: 80px;
-            filter: drop-shadow(0 8px 20px rgba(168,85,247,0.4));
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .gesture-name {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #facc15;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #60efff;
             margin-bottom: 10px;
         }
 
         .gesture-message {
-            font-size: 1.2rem;
-            background: rgba(0,0,0,0.4);
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.4);
             padding: 12px 24px;
             border-radius: 60px;
             display: inline-block;
-            color: #e2e8f0;
-        }
-
-        /* Confidence Ring */
-        .confidence-ring {
-            margin: 25px 0;
-        }
-
-        .confidence-label {
-            font-size: 0.8rem;
-            color: #94a3b8;
-            margin-bottom: 8px;
+            color: #caf0f8;
         }
 
         .confidence-bar {
-            width: 100%;
-            height: 12px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin: 15px 0;
             overflow: hidden;
         }
 
         .confidence-fill {
             height: 100%;
-            background: linear-gradient(90deg, #a855f7, #3b82f6, #06b6d4);
+            background: linear-gradient(90deg, #00b4d8, #0077b6);
             width: 0%;
-            transition: width 0.2s ease;
-            border-radius: 6px;
+            transition: width 0.1s;
         }
 
-        .confidence-value {
-            font-size: 0.75rem;
-            color: #a855f7;
-            margin-top: 6px;
-        }
-
-        /* Control Buttons */
-        .control-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .btn {
-            padding: 12px 28px;
-            border: none;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #a855f7, #3b82f6);
-            color: white;
-            box-shadow: 0 4px 15px rgba(168,85,247,0.3);
-        }
-
-        .btn-secondary {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-        }
-
-        /* Settings Panel */
-        .settings-panel {
-            background: rgba(15, 25, 45, 0.7);
-            backdrop-filter: blur(20px);
+        .voice-card {
+            background: rgba(0, 60, 80, 0.6);
+            backdrop-filter: blur(10px);
             border-radius: 24px;
             padding: 20px;
-            margin-top: 24px;
-            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
         }
 
-        .settings-grid {
+        .voice-header {
             display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-        }
-
-        .setting-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .setting-item label {
-            font-size: 0.85rem;
-            color: #cbd5e1;
-        }
-
-        select, input[type="range"] {
-            background: rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 40px;
-            padding: 8px 16px;
-            color: white;
-        }
-
-        /* Gesture Grid - 20 Gestures */
-        .gesture-grid {
-            margin-top: 24px;
-        }
-
-        .gesture-grid h3 {
+            flex-wrap: wrap;
+            gap: 15px;
             margin-bottom: 15px;
-            color: #cbd5e1;
-            font-size: 1rem;
         }
 
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-            gap: 10px;
-            max-height: 280px;
-            overflow-y: auto;
-            padding: 5px;
+        .voice-select {
+            background: #001a2a;
+            border: 1px solid #00b4d8;
+            border-radius: 40px;
+            padding: 10px 20px;
+            color: #caf0f8;
+            font-size: 0.9rem;
+            min-width: 200px;
         }
 
-        .gesture-card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 16px;
-            padding: 12px 8px;
-            text-align: center;
-            transition: all 0.2s;
+        .enable-voice-btn {
+            background: linear-gradient(135deg, #ffb703, #fb8500);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
             cursor: pointer;
-            border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .gesture-card.active {
-            background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(59,130,246,0.2));
-            border-color: #a855f7;
+        .voice-status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .voice-status.active {
+            background: rgba(0, 180, 216, 0.2);
+            color: #60efff;
+        }
+
+        .gesture-grid {
+            background: rgba(0, 60, 80, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+        }
+
+        .grid-title {
+            color: #90e0ef;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .grid-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .gesture-item {
+            background: rgba(0, 40, 60, 0.6);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(0, 180, 216, 0.2);
+            transition: all 0.2s;
+            position: relative;
+            cursor: help;
+        }
+
+        .gesture-item:hover {
+            transform: translateY(-3px);
+            border-color: #ffd166;
+            background: rgba(255, 209, 102, 0.15);
+        }
+
+        /* Tooltip styling - FIXED */
+        .gesture-item[data-tooltip] {
+            position: relative;
+        }
+
+        .gesture-item[data-tooltip]:hover::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0a2e3a;
+            color: #60efff;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            width: 200px;
+            text-align: center;
+            z-index: 1000;
+            border: 1px solid #00b4d8;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            white-space: normal;
+            word-wrap: break-word;
+            pointer-events: none;
+            margin-bottom: 8px;
+        }
+
+        .gesture-item.active {
+            border-color: #ffd166;
+            background: rgba(255, 209, 102, 0.2);
             transform: scale(1.02);
         }
 
-        .gesture-card-emoji {
-            font-size: 28px;
+        .gesture-emoji {
+            font-size: 32px;
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
-        .gesture-card-name {
+        .gesture-name {
             font-size: 0.7rem;
-            color: #94a3b8;
+            color: #90e0ef;
         }
 
-        .gesture-card.active .gesture-card-name {
-            color: #facc15;
+        .controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
-        /* Cooldown Indicator */
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(0, 60, 80, 0.8);
+            color: #90e0ef;
+            border: 1px solid #00b4d8;
+        }
+
         .cooldown {
-            text-align: center;
-            margin-top: 15px;
+            margin-top: 12px;
             font-size: 0.75rem;
-            color: #38bdf8;
+            color: #60efff;
         }
 
-        /* Footer */
         .footer {
             text-align: center;
             margin-top: 30px;
             padding: 20px;
             font-size: 0.7rem;
-            color: rgba(255,255,255,0.3);
+            color: #4f9f91;
         }
 
-        /* Scrollbar */
-        .grid-container::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .grid-container::-webkit-scrollbar-track {
-            background: rgba(255,255,255,0.05);
-            border-radius: 10px;
-        }
-
-        .grid-container::-webkit-scrollbar-thumb {
-            background: #a855f7;
-            border-radius: 10px;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .main-grid {
+        @media (max-width: 800px) {
+            .main-layout {
                 grid-template-columns: 1fr;
-                gap: 20px;
             }
-            
-            h1 {
-                font-size: 1.8rem;
-            }
-            
-            .gesture-name {
-                font-size: 1.5rem;
-            }
-            
-            .gesture-message {
-                font-size: 1rem;
-            }
-            
-            .app {
-                padding: 15px;
+            h1 { font-size: 1.6rem; }
+            .gesture-item[data-tooltip]:hover::before {
+                width: 160px;
+                font-size: 0.65rem;
             }
         }
     </style>
-    
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
 </head>
 <body>
-<div class="app">
+<div class="container">
     <div class="header">
-        <div class="logo">
-            <span class="logo-icon">✋</span>
-            <h1>GestureSpeak Pro</h1>
-        </div>
-        <div class="subtitle">20 Unique Gestures | AI-Powered Recognition | Voice Feedback</div>
+        <h1>✋ GestureSpeak</h1>
+        <div class="subtitle">20 Distinct Gestures | Hover for Instructions | Numbers </div>
+        <div class="priority-badge">🔢 NUMBERS HAVE HIGHEST PRIORITY | 👆 HOVER OVER ANY GESTURE FOR GUIDE</div>
     </div>
 
-    <div class="main-grid">
-        <!-- Camera Section -->
-        <div class="camera-section">
-            <div class="video-container">
-                <video id="webcam" autoplay playsinline muted></video>
-                <canvas id="overlayCanvas"></canvas>
-                <div class="camera-status">
-                    <div class="status-badge">
-                        <span class="live-dot"></span>
-                        <span id="statusText">Initializing...</span>
-                    </div>
-                </div>
+    <div class="main-layout">
+        <div class="camera-card">
+            <div class="camera-title">
+                <span>📷</span>
+                <h3>Camera</h3>
+            </div>
+            <div class="video-wrapper">
+                <video id="video" autoplay playsinline muted></video>
+                <canvas id="canvas"></canvas>
+            </div>
+            <div class="hand-status" id="status">📷 Initializing camera...</div>
+            <div class="controls" style="margin-top: 12px;">
+                <button class="btn btn-secondary" id="restartBtn">🔄 Restart Camera</button>
             </div>
         </div>
 
-        <!-- Result Section -->
-        <div class="result-section">
-            <div class="gesture-display">
-                <div class="gesture-icon" id="gestureIcon">🖐️</div>
-                <div class="gesture-name" id="gestureName">—</div>
-                <div class="gesture-message" id="gestureMessage">Show a gesture to begin</div>
+        <div class="result-card">
+            <div class="gesture-icon" id="gestureIcon">🤚</div>
+            <div class="gesture-name" id="gestureName">—</div>
+            <div class="gesture-message" id="gestureMessage">Show a gesture</div>
+            <div class="confidence-bar">
+                <div class="confidence-fill" id="confidenceFill"></div>
             </div>
-            
-            <div class="confidence-ring">
-                <div class="confidence-label">Confidence Score</div>
-                <div class="confidence-bar">
-                    <div class="confidence-fill" id="confidenceFill"></div>
-                </div>
-                <div class="confidence-value" id="confidenceValue">--</div>
+            <div id="confidenceText" style="font-size:0.7rem; color:#90e0ef;">confidence: --</div>
+            <div class="controls">
+                <button class="btn btn-primary" id="repeatBtn">🔁 Repeat Last</button>
             </div>
-
-            <div class="control-buttons">
-                <button class="btn btn-primary" id="repeatBtn">
-                    🔊 Repeat Message
-                </button>
-                <button class="btn btn-secondary" id="restartBtn">
-                    🔄 Restart Camera
-                </button>
-            </div>
+            <div class="cooldown" id="cooldown">⚡ Ready</div>
         </div>
     </div>
 
-    <div class="settings-panel">
-        <div class="settings-grid">
-            <div class="setting-item">
-                <label>🗣️ Voice</label>
-                <select id="voiceSelect"></select>
-            </div>
-            <div class="setting-item">
-                <label>⚡ Speed</label>
-                <input type="range" id="rateSlider" min="0.5" max="1.5" step="0.05" value="1.0">
-                <span id="rateValue" style="color:#94a3b8;">1.0</span>
-            </div>
-            <div class="cooldown" id="cooldownIndicator">
-                ⚡ Ready to speak
-            </div>
+    <div class="voice-card">
+        <div class="voice-header">
+            <select id="voiceSelect" class="voice-select">
+                <option value="Google UK English Female">🇬🇧 British Female</option>
+                <option value="Google US English Female">🇺🇸 American Female</option>
+                <option value="Google UK English Male">🇬🇧 British Male</option>
+            </select>
+            <button class="enable-voice-btn" id="enableVoiceBtn">🔊 ENABLE VOICE</button>
         </div>
+        <div id="voiceStatus" class="voice-status">🔇 Voice: NOT ENABLED - Click button above</div>
     </div>
 
     <div class="gesture-grid">
-        <h3>🎯 20 Gestures Library — Show any to activate</h3>
-        <div class="grid-container" id="gestureGrid"></div>
+        <div class="grid-title">🎯 20 Gestures — Hover over any gesture to see how to make it</div>
+        <div class="grid-items" id="gestureGrid"></div>
     </div>
 
     <div class="footer">
-        🔒 All processing runs locally using MediaPipe Hands • No video data leaves your device
+        🔢 NUMBERS 0-9 | 👆 HOVER FOR GUIDES | 📞 CALL ME = thumb to ear 
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
 <script>
-    // ========== 20 GESTURES WITH UNIQUE MESSAGES ==========
-    // Based on your image (0-9) plus 10 additional gestures
+    // ========== 20 DISTINCT GESTURES WITH CLEAR GUIDES ==========
     const GESTURES = {
-        // Numbers 0-9 (from your image)
-        "zero": { phrase: "Zero! The number of beginnings", icon: "0️⃣", emoji: "0️⃣", threshold: 0.7 },
-        "one": { phrase: "Number one! You are number one!", icon: "1️⃣", emoji: "1️⃣", threshold: 0.7 },
-        "two": { phrase: "Number two! Double the fun!", icon: "2️⃣", emoji: "2️⃣", threshold: 0.7 },
-        "three": { phrase: "Number three! Three cheers for you!", icon: "3️⃣", emoji: "3️⃣", threshold: 0.65 },
-        "four": { phrase: "Number four! Four seasons of joy!", icon: "4️⃣", emoji: "4️⃣", threshold: 0.7 },
-        "five": { phrase: "Number five! High five!", icon: "5️⃣", emoji: "5️⃣", threshold: 0.7 },
-        "six": { phrase: "Number six! Six sense activated!", icon: "6️⃣", emoji: "6️⃣", threshold: 0.7 },
-        "seven": { phrase: "Number seven! Lucky seven!", icon: "7️⃣", emoji: "7️⃣", threshold: 0.7 },
-        "eight": { phrase: "Number eight! Infinity symbol!", icon: "8️⃣", emoji: "8️⃣", threshold: 0.7 },
-        "nine": { phrase: "Number nine! Cloud nine feeling!", icon: "9️⃣", emoji: "9️⃣", threshold: 0.7 },
+        // NUMBERS 0-9 (Highest Priority)
+        "zero": { 
+            phrase: "Zero", 
+            emoji: "0️⃣", 
+            display: "ZERO", 
+            priority: 10,
+            guide: "🤜 Make a tight fist - all fingers curled into palm"
+        },
+        "one": { 
+            phrase: "One", 
+            emoji: "1️⃣", 
+            display: "ONE", 
+            priority: 10,
+            guide: "☝️ Only index finger pointing up - all others folded"
+        },
+        "two": { 
+            phrase: "Two", 
+            emoji: "2️⃣", 
+            display: "TWO", 
+            priority: 10,
+            guide: "✌️ Index and middle up - thumb TUCKED inside palm"
+        },
+        "three": { 
+            phrase: "Three", 
+            emoji: "3️⃣", 
+            display: "THREE", 
+            priority: 10,
+            guide: "3️⃣ Index, middle, ring fingers up - thumb and pinky folded"
+        },
+        "four": { 
+            phrase: "Four", 
+            emoji: "4️⃣", 
+            display: "FOUR", 
+            priority: 10,
+            guide: "4️⃣ All 4 fingers up (no thumb) - thumb across palm"
+        },
+        "five": { 
+            phrase: "Five", 
+            emoji: "5️⃣", 
+            display: "FIVE", 
+            priority: 10,
+            guide: "🖐️ All 5 fingers spread wide open - palm facing camera"
+        },
+        "six": { 
+            phrase: "Six", 
+            emoji: "6️⃣", 
+            display: "SIX", 
+            priority: 10,
+            guide: "🤙 Thumb and pinky extended - other fingers folded (hang loose)"
+        },
+        "seven": { 
+            phrase: "Seven", 
+            emoji: "7️⃣", 
+            display: "SEVEN", 
+            priority: 10,
+            guide: "7️⃣ Thumb and index pinched - other three fingers pointing up"
+        },
+        "eight": { 
+            phrase: "Eight", 
+            emoji: "8️⃣", 
+            display: "EIGHT", 
+            priority: 10,
+            guide: "🔫 Thumb up + index forward (gun shape) - other fingers folded"
+        },
+        "nine": { 
+            phrase: "Nine", 
+            emoji: "9️⃣", 
+            display: "NINE", 
+            priority: 10,
+            guide: "9️⃣ Index finger curled like a hook - other fingers folded"
+        },
         
-        // Additional gestures
-        "thumbs_up": { phrase: "Thumbs up! Great job, keep going!", icon: "👍", emoji: "👍", threshold: 0.75 },
-        "thumbs_down": { phrase: "Thumbs down! Not good, let's try again", icon: "👎", emoji: "👎", threshold: 0.75 },
-        "victory": { phrase: "Victory! We will win this battle!", icon: "✌️", emoji: "✌️", threshold: 0.75 },
-        "peace": { phrase: "Peace and love to the whole world", icon: "☮️", emoji: "☮️", threshold: 0.7 },
-        "rock_on": { phrase: "Rock and roll! You're a star!", icon: "🤘", emoji: "🤘", threshold: 0.75 },
-        "iloveyou": { phrase: "I love you! Sending love your way!", icon: "🤟", emoji: "🤟", threshold: 0.75 },
-        "fist": { phrase: "Power fist! Stay strong and mighty!", icon: "✊", emoji: "✊", threshold: 0.8 },
-        "open_palm": { phrase: "Stop please! Take a moment to breathe", icon: "✋", emoji: "✋", threshold: 0.7 },
-        "pointing_up": { phrase: "Look up! The sky is the limit", icon: "☝️", emoji: "☝️", threshold: 0.7 },
-        "okay": { phrase: "Okay! Everything is fine and dandy", icon: "👌", emoji: "👌", threshold: 0.7 }
+        // PEACE - Different from TWO (thumb relaxed)
+        "peace": { 
+            phrase: "Peace and love", 
+            emoji: "✌️", 
+            display: "PEACE", 
+            priority: 5,
+            guide: "☮️ Index and middle in V-shape - thumb RELAXED sticking out"
+        },
+        
+        // Other distinct gestures
+        "fist": { 
+            phrase: "Power fist", 
+            emoji: "✊", 
+            display: "FIST", 
+            priority: 5,
+            guide: "👊 Make a tight fist - all fingers curled, thumb over fingers"
+        },
+        "open_palm": { 
+            phrase: "Stop", 
+            emoji: "✋", 
+            display: "OPEN PALM", 
+            priority: 5,
+            guide: "🖐️ All 5 fingers spread wide apart - palm facing camera"
+        },
+        "thumbs_up": { 
+            phrase: "Thumbs up, great job", 
+            emoji: "👍", 
+            display: "THUMBS UP", 
+            priority: 5,
+            guide: "👍 Make a fist with thumb pointing straight UP"
+        },
+        "thumbs_down": { 
+            phrase: "Thumbs down, not good", 
+            emoji: "👎", 
+            display: "THUMBS DOWN", 
+            priority: 5,
+            guide: "👎 Make a fist with thumb pointing straight DOWN"
+        },
+        "rock_on": { 
+            phrase: "Rock and roll", 
+            emoji: "🤘", 
+            display: "ROCK ON", 
+            priority: 5,
+            guide: "🤘 Index and pinky up - middle and ring fingers folded"
+        },
+        "iloveyou": { 
+            phrase: "I love you", 
+            emoji: "🤟", 
+            display: "I LOVE YOU", 
+            priority: 5,
+            guide: "🤟 Thumb, index, pinky extended (Spider-Man pose)"
+        },
+        "okay": { 
+            phrase: "Okay, sounds good", 
+            emoji: "👌", 
+            display: "OKAY", 
+            priority: 5,
+            guide: "👌 Thumb and index making a circle - other 3 fingers up"
+        },
+        "pointing_up": { 
+            phrase: "Look up", 
+            emoji: "☝️", 
+            display: "POINTING UP", 
+            priority: 5,
+            guide: "☝️ Only index finger pointing straight up - all others folded"
+        },
+        "pinch": { 
+            phrase: "Pinch to zoom", 
+            emoji: "🤏", 
+            display: "PINCH", 
+            priority: 5,
+            guide: "🤏 Thumb and index fingertips touching - other fingers relaxed"
+        },
+        "call_me": { 
+            phrase: "Call me", 
+            emoji: "📞", 
+            display: "CALL ME", 
+            priority: 5,
+            guide: "📞 Thumb extended to ear - thumb tip near your ear, other fingers folded"
+        }
     };
 
-    // DOM Elements
-    const video = document.getElementById('webcam');
-    const canvas = document.getElementById('overlayCanvas');
-    const ctx = canvas.getContext('2d');
-    const statusDiv = document.getElementById('statusText');
-    const gestureIcon = document.getElementById('gestureIcon');
-    const gestureName = document.getElementById('gestureName');
-    const gestureMessage = document.getElementById('gestureMessage');
-    const confidenceFill = document.getElementById('confidenceFill');
-    const confidenceValue = document.getElementById('confidenceValue');
-    const repeatBtn = document.getElementById('repeatBtn');
-    const restartBtn = document.getElementById('restartBtn');
-    const voiceSelect = document.getElementById('voiceSelect');
-    const rateSlider = document.getElementById('rateSlider');
-    const rateValue = document.getElementById('rateValue');
-    const cooldownIndicator = document.getElementById('cooldownIndicator');
-
-    // Populate gesture grid
+    // Populate gesture grid with tooltips
     const gestureGrid = document.getElementById('gestureGrid');
     for (const [name, data] of Object.entries(GESTURES)) {
-        const card = document.createElement('div');
-        card.className = 'gesture-card';
-        card.setAttribute('data-gesture', name);
-        card.innerHTML = `
-            <span class="gesture-card-emoji">${data.emoji}</span>
-            <span class="gesture-card-name">${name.replace(/_/g, ' ').toUpperCase()}</span>
+        const item = document.createElement('div');
+        item.className = 'gesture-item';
+        item.setAttribute('data-gesture', name);
+        item.setAttribute('data-tooltip', data.guide);
+        item.innerHTML = `
+            <span class="gesture-emoji">${data.emoji}</span>
+            <span class="gesture-name">${data.display}</span>
         `;
-        gestureGrid.appendChild(card);
+        gestureGrid.appendChild(item);
     }
+
+    // DOM Elements
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const statusDiv = document.getElementById('status');
+    const gestureIcon = document.getElementById('gestureIcon');
+    const gestureNameSpan = document.getElementById('gestureName');
+    const gestureMessageSpan = document.getElementById('gestureMessage');
+    const confidenceFill = document.getElementById('confidenceFill');
+    const confidenceText = document.getElementById('confidenceText');
+    const repeatBtn = document.getElementById('repeatBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const cooldownDiv = document.getElementById('cooldown');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const enableVoiceBtn = document.getElementById('enableVoiceBtn');
+    const voiceStatusDiv = document.getElementById('voiceStatus');
 
     // State
     let hands = null;
     let currentStream = null;
     let lastGesture = null;
-    let lastSpokenGesture = null;
     let lastSpokenTime = 0;
-    let stabilizationCounter = 0;
-    let currentStableGesture = null;
-    let availableVoices = [];
+    let lastSpokenPhrase = "";
+    let voiceEnabled = false;
+    let stableGesture = null;
+    let stableCount = 0;
 
-    const COOLDOWN_MS = 1000;
-    const STABILIZATION_FRAMES = 3;
-
-    // ========== ADVANCED GESTURE CLASSIFICATION ==========
-    function getAngle(a, b, c) {
-        const ab = Math.hypot(a.x - b.x, a.y - b.y);
-        const bc = Math.hypot(b.x - c.x, b.y - c.y);
-        const ac = Math.hypot(a.x - c.x, a.y - c.y);
-        const angle = Math.acos(Math.min(1, Math.max(-1, (ab * ab + bc * bc - ac * ac) / (2 * ab * bc))));
-        return angle * 180 / Math.PI;
+    // ========== IMPROVED GESTURE DETECTION ==========
+    function getFingerStates(landmarks) {
+        // Calculate if each finger is extended
+        const states = {
+            thumb: false,
+            index: false,
+            middle: false,
+            ring: false,
+            pinky: false
+        };
+        
+        // Index finger: tip y < pip y
+        states.index = landmarks[8].y < landmarks[6].y;
+        // Middle finger
+        states.middle = landmarks[12].y < landmarks[10].y;
+        // Ring finger
+        states.ring = landmarks[16].y < landmarks[14].y;
+        // Pinky
+        states.pinky = landmarks[20].y < landmarks[18].y;
+        // Thumb: compare x position (for right hand, considering mirrored video)
+        states.thumb = landmarks[4].x < landmarks[3].x;
+        
+        return states;
     }
 
-    function getFingerExtension(landmarks, tipIdx, pipIdx, mcpIdx) {
-        const tip = landmarks[tipIdx];
-        const pip = landmarks[pipIdx];
-        const mcp = landmarks[mcpIdx];
-        const angle = getAngle(mcp, pip, tip);
-        return Math.min(1.0, Math.max(0, (angle - 140) / 40));
+    function getPinchDistance(landmarks) {
+        return Math.hypot(landmarks[4].x - landmarks[8].x, landmarks[4].y - landmarks[8].y);
+    }
+
+    function detectGesture(landmarks) {
+        if (!landmarks || landmarks.length !== 21) return null;
+        
+        const fingers = getFingerStates(landmarks);
+        const extendedCount = [fingers.index, fingers.middle, fingers.ring, fingers.pinky].filter(Boolean).length;
+        const pinchDist = getPinchDistance(landmarks);
+        const thumbTip = landmarks[4];
+        const wrist = landmarks[0];
+        
+        // NUMBERS FIRST (Highest Priority)
+        // ZERO - Fist (no fingers extended)
+        if (extendedCount === 0 && !fingers.thumb) return "zero";
+        
+        // ONE - Only index up
+        if (extendedCount === 1 && fingers.index && !fingers.middle && !fingers.ring && !fingers.pinky && !fingers.thumb) return "one";
+        
+        // TWO - Index + middle up, thumb down
+        if (extendedCount === 2 && fingers.index && fingers.middle && !fingers.ring && !fingers.pinky && !fingers.thumb) return "two";
+        
+        // THREE - Index + middle + ring up
+        if (extendedCount === 3 && fingers.index && fingers.middle && fingers.ring && !fingers.pinky && !fingers.thumb) return "three";
+        
+        // FOUR - All 4 fingers up, thumb down
+        if (extendedCount === 4 && fingers.index && fingers.middle && fingers.ring && fingers.pinky && !fingers.thumb) return "four";
+        
+        // FIVE - All 5 fingers up
+        if (extendedCount === 4 && fingers.index && fingers.middle && fingers.ring && fingers.pinky && fingers.thumb) return "five";
+        
+        // SIX - Thumb + pinky only
+        if (fingers.thumb && fingers.pinky && !fingers.index && !fingers.middle && !fingers.ring) return "six";
+        
+        // SEVEN - Pinch with other fingers up
+        if (pinchDist < 0.045 && fingers.middle && fingers.ring && fingers.pinky) return "seven";
+        
+        // EIGHT - Thumb + index only (gun)
+        if (fingers.thumb && fingers.index && !fingers.middle && !fingers.ring && !fingers.pinky) return "eight";
+        
+        // NINE - Index curled (not extended)
+        if (!fingers.index && !fingers.middle && !fingers.ring && !fingers.pinky && !fingers.thumb) return "nine";
+        
+        // OTHER GESTURES
+        // PEACE - Index + middle up with thumb relaxed (detected by thumb position)
+        if (extendedCount === 2 && fingers.index && fingers.middle && !fingers.ring && !fingers.pinky && fingers.thumb) return "peace";
+        
+        // FIST (already covered by zero, but for clarity)
+        if (extendedCount === 0 && !fingers.thumb) return "fist";
+        
+        // OPEN PALM
+        if (extendedCount === 4 && fingers.thumb && fingers.index && fingers.middle && fingers.ring && fingers.pinky) return "open_palm";
+        
+        // THUMBS UP
+        if (fingers.thumb && extendedCount === 0 && thumbTip.y < wrist.y - 0.05) return "thumbs_up";
+        
+        // THUMBS DOWN
+        if (fingers.thumb && extendedCount === 0 && thumbTip.y > wrist.y + 0.05) return "thumbs_down";
+        
+        // ROCK ON
+        if (fingers.index && fingers.pinky && !fingers.middle && !fingers.ring && !fingers.thumb) return "rock_on";
+        
+        // I LOVE YOU
+        if (fingers.thumb && fingers.index && fingers.pinky && !fingers.middle && !fingers.ring) return "iloveyou";
+        
+        // OKAY
+        if (pinchDist < 0.045 && fingers.middle && fingers.ring && fingers.pinky) return "okay";
+        
+        // POINTING UP
+        if (extendedCount === 1 && fingers.index && !fingers.middle && !fingers.ring && !fingers.pinky && !fingers.thumb) return "pointing_up";
+        
+        // PINCH
+        if (pinchDist < 0.04 && !fingers.middle && !fingers.ring && !fingers.pinky) return "pinch";
+        
+        // CALL ME - Thumb to ear (thumb tip high on screen)
+        if (fingers.thumb && extendedCount === 0 && thumbTip.y < 0.12) return "call_me";
+        
+        return null;
     }
 
     function classifyGesture(landmarks) {
-        if (!landmarks || landmarks.length !== 21) return { gesture: "unknown", confidence: 0 };
-
-        const thumbExt = getFingerExtension(landmarks, 4, 3, 2);
-        const indexExt = getFingerExtension(landmarks, 8, 6, 5);
-        const middleExt = getFingerExtension(landmarks, 12, 10, 9);
-        const ringExt = getFingerExtension(landmarks, 16, 14, 13);
-        const pinkyExt = getFingerExtension(landmarks, 20, 18, 17);
-
-        const indexUp = indexExt > 0.6;
-        const middleUp = middleExt > 0.6;
-        const ringUp = ringExt > 0.6;
-        const pinkyUp = pinkyExt > 0.6;
-        const thumbUp = thumbExt > 0.5;
-
-        const extendedCount = [indexUp, middleUp, ringUp, pinkyUp].filter(Boolean).length;
-
-        // === NUMBER GESTURES (0-9) ===
-        // Zero: Fist (no fingers extended)
-        if (extendedCount === 0 && !thumbUp) return { gesture: "zero", confidence: 0.85 };
-        
-        // One: Only index finger up
-        if (extendedCount === 1 && indexUp && !middleUp && !ringUp && !pinkyUp && !thumbUp) return { gesture: "one", confidence: 0.82 };
-        
-        // Two: Index + middle up (Victory shape)
-        if (extendedCount === 2 && indexUp && middleUp && !ringUp && !pinkyUp && !thumbUp) return { gesture: "two", confidence: 0.75 };
-        
-        // Three: Index + middle + ring up
-        if (extendedCount === 3 && indexUp && middleUp && ringUp && !pinkyUp && !thumbUp) return { gesture: "three", confidence: 0.69 };
-        
-        // Four: Index + middle + ring + pinky up (no thumb)
-        if (extendedCount === 4 && indexUp && middleUp && ringUp && pinkyUp && !thumbUp) return { gesture: "four", confidence: 0.85 };
-        
-        // Five: All fingers up including thumb
-        if (extendedCount === 5 && indexUp && middleUp && ringUp && pinkyUp && thumbUp) return { gesture: "five", confidence: 0.89 };
-        
-        // Six: Thumb + pinky up (call me shape)
-        if (thumbUp && pinkyUp && !indexUp && !middleUp && !ringUp) return { gesture: "six", confidence: 0.83 };
-        
-        // Seven: Thumb + index + middle pinched together
-        const thumbIndexDist = Math.hypot(landmarks[4].x - landmarks[8].x, landmarks[4].y - landmarks[8].y);
-        if (thumbIndexDist < 0.05 && middleUp && ringUp && pinkyUp) return { gesture: "seven", confidence: 0.81 };
-        
-        // Eight: Thumb + index extended (gun shape)
-        if (thumbUp && indexUp && !middleUp && !ringUp && !pinkyUp) return { gesture: "eight", confidence: 0.98 };
-        
-        // Nine: Index curled (hook shape)
-        if (indexExt < 0.4 && !middleUp && !ringUp && !pinkyUp && !thumbUp) return { gesture: "nine", confidence: 0.80 };
-        
-        // === ADDITIONAL GESTURES ===
-        // Thumbs Up
-        if (thumbUp && extendedCount === 0 && landmarks[4].y < landmarks[0].y - 0.05) return { gesture: "thumbs_up", confidence: 0.85 };
-        
-        // Thumbs Down
-        if (thumbUp && extendedCount === 0 && landmarks[4].y > landmarks[0].y + 0.05) return { gesture: "thumbs_down", confidence: 0.82 };
-        
-        // Victory (peace sign)
-        if (indexUp && middleUp && !ringUp && !pinkyUp && !thumbUp) return { gesture: "victory", confidence: 0.88 };
-        
-        // Peace (same as victory but with thumb relaxed)
-        if (indexUp && middleUp && !ringUp && !pinkyUp) return { gesture: "peace", confidence: 0.85 };
-        
-        // Rock On
-        if (indexUp && pinkyUp && !middleUp && !ringUp && !thumbUp) return { gesture: "rock_on", confidence: 0.87 };
-        
-        // I Love You
-        if (thumbUp && indexUp && pinkyUp && !middleUp && !ringUp) return { gesture: "iloveyou", confidence: 0.86 };
-        
-        // Fist
-        if (extendedCount === 0 && !thumbUp) return { gesture: "fist", confidence: 0.9 };
-        
-        // Open Palm
-        if (extendedCount === 4 && indexUp && middleUp && ringUp && pinkyUp && thumbUp) return { gesture: "open_palm", confidence: 0.85 };
-        
-        // Pointing Up
-        if (extendedCount === 1 && indexUp && !middleUp && !ringUp && !pinkyUp && !thumbUp) return { gesture: "pointing_up", confidence: 0.83 };
-        
-        // OK
-        if (thumbIndexDist < 0.045 && middleUp && ringUp && pinkyUp) return { gesture: "okay", confidence: 0.82 };
-        
-        return { gesture: "unknown", confidence: 0.3 };
+        const gesture = detectGesture(landmarks);
+        if (gesture && GESTURES[gesture]) {
+            let confidence = 0.85;
+            if (GESTURES[gesture].priority === 10) confidence = 0.92;
+            if (gesture === "call_me") confidence = 0.80;
+            return { gesture: gesture, confidence: confidence };
+        }
+        return { gesture: null, confidence: 0 };
     }
 
-    function speakPhrase(phrase) {
-        if (!phrase) return;
+    // ========== SPEECH FUNCTION ==========
+    function speak(phrase) {
+        if (!voiceEnabled || !phrase) return;
+        if (phrase === lastSpokenPhrase && (Date.now() - lastSpokenTime) < 2000) return;
+        
         window.speechSynthesis.cancel();
         setTimeout(() => {
             const utterance = new SpeechSynthesisUtterance(phrase);
+            const voices = window.speechSynthesis.getVoices();
             const selectedVoice = voiceSelect.value;
-            if (selectedVoice && availableVoices.length) {
-                const voice = availableVoices.find(v => v.name === selectedVoice);
-                if (voice) utterance.voice = voice;
-            }
-            utterance.rate = parseFloat(rateSlider.value);
+            const voice = voices.find(v => v.name === selectedVoice || v.name.includes(selectedVoice));
+            if (voice) utterance.voice = voice;
+            utterance.rate = 0.9;
             utterance.pitch = 1.0;
+            utterance.onstart = () => { cooldownDiv.innerHTML = '🔊 Speaking...'; };
+            utterance.onend = () => { setTimeout(() => { cooldownDiv.innerHTML = '⚡ Ready'; }, 500); };
             window.speechSynthesis.speak(utterance);
-        }, 10);
+            lastSpokenPhrase = phrase;
+            lastSpokenTime = Date.now();
+        }, 50);
     }
 
-    function updateUI(gesture, confidence) {
-        const fillPercent = Math.min(100, confidence * 100);
-        confidenceFill.style.width = `${fillPercent}%`;
-        confidenceValue.innerText = `${Math.floor(confidence * 100)}%`;
-
-        // Update gesture grid highlighting
-        document.querySelectorAll('.gesture-card').forEach(card => {
-            const gestureName = card.getAttribute('data-gesture');
-            if (gestureName === gesture) {
-                card.classList.add('active');
+    function updateUI(gestureKey, confidence) {
+        confidenceFill.style.width = `${Math.min(100, confidence * 100)}%`;
+        confidenceText.innerText = `${Math.floor(confidence * 100)}%`;
+        
+        // Update grid highlight
+        document.querySelectorAll('.gesture-item').forEach(item => {
+            const g = item.getAttribute('data-gesture');
+            if (g === gestureKey) {
+                item.classList.add('active');
             } else {
-                card.classList.remove('active');
+                item.classList.remove('active');
             }
         });
-
-        if (!gesture || gesture === "unknown" || confidence < 0.55) {
-            gestureIcon.innerText = "🖐️";
-            gestureName.innerText = "No gesture";
-            gestureMessage.innerText = "Show a clear gesture";
+        
+        if (!gestureKey || confidence < 0.6) {
+            gestureIcon.innerText = "🤚";
+            gestureNameSpan.innerText = "—";
+            gestureMessageSpan.innerText = "Show a gesture";
             return;
         }
-
-        const gestureData = GESTURES[gesture];
+        
+        const gestureData = GESTURES[gestureKey];
         if (gestureData) {
             gestureIcon.innerText = gestureData.emoji;
-            gestureName.innerText = gesture.replace(/_/g, ' ').toUpperCase();
-            gestureMessage.innerText = `"${gestureData.phrase}"`;
+            gestureNameSpan.innerText = gestureData.display;
+            gestureMessageSpan.innerText = `"${gestureData.phrase}"`;
         }
-
-        // Stabilization
-        if (gesture === currentStableGesture) {
-            stabilizationCounter++;
-        } else {
-            currentStableGesture = gesture;
-            stabilizationCounter = 1;
-        }
-
+        
+        // Stabilization and speech
         const now = Date.now();
-        const timeSinceLast = now - lastSpokenTime;
-
-        if (stabilizationCounter >= STABILIZATION_FRAMES && timeSinceLast >= COOLDOWN_MS && gestureData) {
-            speakPhrase(gestureData.phrase);
-            lastSpokenGesture = gesture;
-            lastSpokenTime = now;
-            
-            cooldownIndicator.innerHTML = '🔊 Speaking...';
-            setTimeout(() => {
-                if (Date.now() - lastSpokenTime >= COOLDOWN_MS) {
-                    cooldownIndicator.innerHTML = '⚡ Ready to speak';
-                }
-            }, COOLDOWN_MS);
-        } else if (timeSinceLast < COOLDOWN_MS) {
-            const remaining = Math.ceil((COOLDOWN_MS - timeSinceLast) / 1000);
-            cooldownIndicator.innerHTML = `⏱️ Cooldown: ${remaining}s`;
+        if (gestureKey === stableGesture) {
+            stableCount++;
         } else {
-            cooldownIndicator.innerHTML = '⚡ Ready to speak';
+            stableGesture = gestureKey;
+            stableCount = 1;
         }
-
-        lastGesture = gesture;
+        
+        if (stableCount >= 2 && (now - lastSpokenTime) > 1500 && gestureData && voiceEnabled) {
+            speak(gestureData.phrase);
+            lastSpokenTime = now;
+        } else if (now - lastSpokenTime < 1500) {
+            const remaining = Math.ceil((1500 - (now - lastSpokenTime)) / 1000);
+            cooldownDiv.innerHTML = `⏱️ ${remaining}s`;
+        } else {
+            cooldownDiv.innerHTML = '⚡ Ready';
+        }
+        
+        lastGesture = gestureKey;
     }
 
     // Draw hand skeleton
@@ -745,8 +815,8 @@
         ctx.translate(-canvas.width, 0);
         
         ctx.beginPath();
-        ctx.strokeStyle = '#a855f7';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#00b4d8';
+        ctx.lineWidth = 2.5;
         for (let conn of connections) {
             const p1 = landmarks[conn[0]];
             const p2 = landmarks[conn[1]];
@@ -759,55 +829,33 @@
         }
         
         for (let i = 0; i < landmarks.length; i++) {
-            const x = landmarks[i].x * canvas.width;
-            const y = landmarks[i].y * canvas.height;
-            ctx.fillStyle = '#facc15';
+            ctx.fillStyle = '#60efff';
             ctx.beginPath();
-            ctx.arc(x, y, 5, 0, 2 * Math.PI);
-            ctx.fill();
-            ctx.fillStyle = '#000';
-            ctx.beginPath();
-            ctx.arc(x, y, 2, 0, 2 * Math.PI);
+            ctx.arc(landmarks[i].x * canvas.width, landmarks[i].y * canvas.height, 4, 0, 2 * Math.PI);
             ctx.fill();
         }
-        
         ctx.restore();
     }
 
-    // Load voices
-    function loadVoices() {
-        availableVoices = window.speechSynthesis.getVoices();
-        if (availableVoices.length === 0) {
-            setTimeout(loadVoices, 100);
-            return;
-        }
-        voiceSelect.innerHTML = '';
-        const englishVoices = availableVoices.filter(v => v.lang.startsWith('en'));
-        englishVoices.forEach(voice => {
-            const option = document.createElement('option');
-            option.value = voice.name;
-            option.textContent = voice.name;
-            voiceSelect.appendChild(option);
-        });
-        if (englishVoices.length > 0) voiceSelect.value = englishVoices[0].name;
+    // Enable voice
+    function enableVoice() {
+        const testUtterance = new SpeechSynthesisUtterance("Voice enabled");
+        testUtterance.volume = 0;
+        window.speechSynthesis.speak(testUtterance);
+        voiceEnabled = true;
+        voiceStatusDiv.innerHTML = '🔊 Voice: ENABLED - Gestures will speak!';
+        voiceStatusDiv.classList.add('active');
+        enableVoiceBtn.textContent = '✅ Voice Enabled';
+        
+        setTimeout(() => {
+            const confirmUtterance = new SpeechSynthesisUtterance("Voice is active. Hover over any gesture to see instructions.");
+            window.speechSynthesis.speak(confirmUtterance);
+        }, 200);
     }
 
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-    loadVoices();
-
-    rateSlider.addEventListener('input', (e) => {
-        rateValue.innerText = e.target.value;
-    });
-
-    repeatBtn.addEventListener('click', () => {
-        if (lastGesture && GESTURES[lastGesture]) {
-            speakPhrase(GESTURES[lastGesture].phrase);
-        }
-    });
-
-    // MediaPipe initialization
-    async function initMediaPipe() {
-        statusDiv.innerText = 'Loading AI Model...';
+    // Initialize
+    async function init() {
+        statusDiv.innerHTML = '🔍 Loading AI Model...';
         
         hands = new Hands({
             locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
@@ -827,52 +875,77 @@
                 const lmArray = landmarks.map(lm => ({ x: lm.x, y: lm.y, z: lm.z || 0 }));
                 const { gesture, confidence } = classifyGesture(lmArray);
                 updateUI(gesture, confidence);
+                statusDiv.innerHTML = '✋ Hand detected!';
+                statusDiv.style.color = '#60efff';
             } else {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                if (video.readyState === 4) {
+                if (video.readyState === 4 && video.srcObject) {
                     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
                 }
-                updateUI("unknown", 0.1);
-                document.querySelectorAll('.gesture-card').forEach(card => card.classList.remove('active'));
+                updateUI(null, 0);
+                statusDiv.innerHTML = '📷 Show your hand';
+                statusDiv.style.color = '#90e0ef';
+                document.querySelectorAll('.gesture-item').forEach(item => item.classList.remove('active'));
             }
         });
         
-        if (currentStream) currentStream.getTracks().forEach(track => track.stop());
-        
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({
-                video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+            }
+            const stream = await navigator.mediaDevices.getUserMedia({ 
+                video: { width: 640, height: 480, facingMode: "user" } 
             });
             currentStream = stream;
             video.srcObject = stream;
             await new Promise(r => video.onloadedmetadata = r);
             video.play();
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
             
-            const sendFrame = async () => {
-                if (video.readyState === 4 && hands) {
+            const setSize = () => {
+                if (video.videoWidth > 0) {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                }
+            };
+            setSize();
+            setTimeout(setSize, 500);
+            
+            const processFrame = async () => {
+                if (video.readyState === 4 && hands && video.srcObject) {
                     await hands.send({ image: video });
                 }
-                requestAnimationFrame(sendFrame);
+                requestAnimationFrame(processFrame);
             };
-            sendFrame();
-            statusDiv.innerText = 'Ready! Show a gesture';
-        } catch (err) {
-            statusDiv.innerText = 'Camera access failed';
+            processFrame();
+            
+            statusDiv.innerHTML = '✅ Ready! Hover over gestures for guides';
+        } catch(e) {
+            statusDiv.innerHTML = '❌ Camera access denied';
         }
     }
-    
-    restartBtn.addEventListener('click', () => {
+
+    async function restart() {
+        statusDiv.innerHTML = '🔄 Restarting...';
         if (hands) hands.close();
-        if (currentStream) currentStream.getTracks().forEach(t => t.stop());
-        stabilizationCounter = 0;
-        currentStableGesture = null;
-        statusDiv.innerText = 'Restarting...';
-        setTimeout(() => initMediaPipe(), 500);
+        if (currentStream) {
+            currentStream.getTracks().forEach(track => track.stop());
+        }
+        setTimeout(init, 500);
+    }
+
+    // Event Listeners
+    enableVoiceBtn.addEventListener('click', enableVoice);
+    repeatBtn.addEventListener('click', () => {
+        if (lastGesture && GESTURES[lastGesture] && voiceEnabled) {
+            speak(GESTURES[lastGesture].phrase);
+        } else if (!voiceEnabled) {
+            voiceStatusDiv.innerHTML = '⚠️ Please click "Enable Voice" first!';
+        }
     });
-    
-    initMediaPipe();
+    restartBtn.addEventListener('click', restart);
+
+    window.speechSynthesis.getVoices();
+    init();
 </script>
 </body>
 </html>
